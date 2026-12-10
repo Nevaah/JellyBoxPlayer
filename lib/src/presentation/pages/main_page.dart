@@ -53,6 +53,14 @@ class _MainPageState extends ConsumerState<MainPage> {
     (JPlayer.download, 'Downloads'),
   };
 
+  // Thin-line icons for the phone tab bar, same order as _menuItems.
+  static const _tabBarIcons = [
+    CupertinoIcons.house,
+    CupertinoIcons.folder,
+    CupertinoIcons.gear_alt,
+    CupertinoIcons.arrow_down_circle,
+  ];
+
   Widget _collapseButton(bool collapsed) {
     return RailTooltip(
       message: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
@@ -468,17 +476,19 @@ class _MainPageState extends ConsumerState<MainPage> {
       bottomNavigationBar: Visibility(
         visible: !_device.isDesktop,
         child: CupertinoTabBar(
+          backgroundColor: Colors.black,
+          border: null,
           activeColor: _theme.colorScheme.primary,
           inactiveColor: _theme.colorScheme.onPrimary,
-          iconSize: _device.isMobile ? 28 : 24,
+          iconSize: _device.isMobile ? 26 : 24,
           height: _device.isMobile ? 56 : 50,
           currentIndex: min(currentIndex, _menuItems.length - 1),
           onTap: _navigateToItem,
           items: List.generate(
             _menuItems.length,
             (index) => BottomNavigationBarItem(
-              icon: Icon(_menuItems.elementAt(index).$1),
-              label: _menuItems.elementAt(index).$2,
+              icon: Icon(_tabBarIcons[index]),
+              tooltip: _menuItems.elementAt(index).$2,
             ),
           ),
         ),

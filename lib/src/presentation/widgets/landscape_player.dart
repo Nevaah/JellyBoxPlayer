@@ -13,7 +13,6 @@ import 'package:jplayer/src/domain/providers/app_settings_provider.dart';
 import 'package:jplayer/src/domain/providers/lyrics_provider.dart';
 import 'package:jplayer/src/domain/providers/player_bar_provider.dart';
 import 'package:jplayer/src/presentation/utils/utils.dart';
-import 'package:jplayer/src/presentation/widgets/audio_quality_badge.dart';
 import 'package:jplayer/src/presentation/widgets/aurora_background.dart';
 import 'package:jplayer/src/presentation/widgets/flip_panel.dart';
 import 'package:jplayer/src/presentation/widgets/hover_icon_button.dart';
@@ -367,13 +366,7 @@ class _LandscapePlayerViewState extends ConsumerState<_LandscapePlayerView> {
     mainAxisSize: MainAxisSize.min,
     children: [
       const PositionSlider.bar(),
-      PositionLabels.bar(
-        fontSize: 12,
-        middle: AudioQualityBadge.heard(
-          song?.extras,
-          textColor: _foreground,
-        ),
-      ),
+      PositionLabels.bar(fontSize: 12),
       const SizedBox(height: 12),
       IconTheme.merge(
         data: const IconThemeData(size: 34),
@@ -401,7 +394,12 @@ class _LandscapePlayerViewState extends ConsumerState<_LandscapePlayerView> {
       data: const IconThemeData(size: 24),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [_lyricsButton(), _collapseButton(), _queueButton()],
+        // Empty slot where the lyrics button was, keeps collapse centred.
+        children: [
+          const SizedBox(width: 40),
+          _collapseButton(),
+          _queueButton(),
+        ],
       ),
     ),
   );
@@ -413,33 +411,6 @@ class _LandscapePlayerViewState extends ConsumerState<_LandscapePlayerView> {
     iconSize: 28,
     tooltip: 'Close player',
     icon: const Icon(Icons.keyboard_arrow_down),
-  );
-
-  Widget _lyricsButton() => Consumer(
-    builder: (context, ref, _) {
-      final hasLyrics = ref.watch(currentSongHasLyricsProvider);
-      final isLookingUp = ref.watch(lyricsLookupPendingProvider);
-      return HoverIconButton(
-        onPressed: hasLyrics || _panel == _Panel.lyrics
-            ? () => _showPanel(_Panel.lyrics)
-            : null,
-        color: _foreground,
-        disabledColor: _foreground.withValues(alpha: 0.3),
-        iconSize: 24,
-        tooltip: switch ((hasLyrics, isLookingUp)) {
-          (true, _) => 'Lyrics',
-          (false, true) => 'Looking for lyrics',
-          (false, false) => 'No lyrics for this track',
-        },
-        icon: isLookingUp
-            ? const LyricsLookupIndicator(icon: Icon(Icons.lyrics_outlined))
-            : const Icon(Icons.lyrics_outlined),
-        selectedIcon: isLookingUp
-            ? const LyricsLookupIndicator(icon: Icon(Icons.lyrics))
-            : const Icon(Icons.lyrics),
-        isSelected: _panel == _Panel.lyrics,
-      );
-    },
   );
 
   Widget _queueButton() => HoverIconButton(
@@ -475,9 +446,10 @@ class _LandscapePlayerViewState extends ConsumerState<_LandscapePlayerView> {
 
   Widget _playPauseButton(ColorScheme colorScheme) => PlayPauseButton(
     onPressed: ref.read(barControlsProvider).togglePlay,
-    background: _foreground,
-    foreground: colorScheme.primaryContainer,
+    foreground: _foreground,
     stateNotifier: _isPlaying,
+    bare: true,
+    iconSize: 60,
   );
 
   Widget _prevTrackButton() => HoverIconButton(
