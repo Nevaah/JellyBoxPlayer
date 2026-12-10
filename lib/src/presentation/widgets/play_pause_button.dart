@@ -10,6 +10,8 @@ class PlayPauseButton extends StatefulWidget {
     this.background,
     this.foreground,
     this.onPressed,
+    this.bare = false,
+    this.iconSize,
     super.key,
   });
 
@@ -17,6 +19,10 @@ class PlayPauseButton extends StatefulWidget {
   final Color? background;
   final Color? foreground;
   final VoidCallback? onPressed;
+
+  /// Draw only the icon, without the filled circle behind it.
+  final bool bare;
+  final double? iconSize;
 
   @override
   State<PlayPauseButton> createState() => _PlayPauseButtonState();
@@ -58,6 +64,20 @@ class _PlayPauseButtonState extends State<PlayPauseButton>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.bare) {
+      return IconButton(
+        onPressed: widget.onPressed,
+        padding: EdgeInsets.zero,
+        iconSize: widget.iconSize,
+        color: widget.foreground,
+        icon: AnimatedIcon(
+          icon: AnimatedIcons.play_pause,
+          progress: _animationController,
+          size: widget.iconSize,
+          color: widget.foreground,
+        ),
+      );
+    }
     return HoverZoom(
       enabled: widget.onPressed != null,
       builder: (context, hovered) => Consumer(

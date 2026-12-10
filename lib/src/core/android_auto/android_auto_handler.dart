@@ -342,7 +342,7 @@ class AndroidAutoHandler implements AudioBrowseDelegate {
       title: "JellyBox can't connect to your server",
       artist: 'Downloads are still available',
       artUri: Uri.parse(
-        'android.resource://com.prodigytech.jellybox/drawable/ic_auto_offline',
+        'android.resource://com.nevaah.jellybox/drawable/ic_auto_offline',
       ),
       extras: const {_singleItemHint: _listStyle},
     ),

@@ -272,7 +272,9 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
                     textStyle: TextStyle(
                       fontSize: _isMobile ? 16 : 20,
                       height: 1.2,
-                      color: AppColors.from(context).artist,
+                      color: AppColors.from(
+                        context,
+                      ).text.withValues(alpha: 0.75),
                     ),
                     child: Text(
                       currentSong?.artist ?? '',
@@ -299,12 +301,9 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
           ],
         ),
         SizedBox(height: _isMobile ? 16 : 20),
-        _sheetRatingStars(),
         const PositionSlider.bar(),
         PositionLabels.bar(fontSize: _isMobile ? 12 : 13),
-        SizedBox(height: _isMobile ? 8 : 12),
-        AudioQualityBadge.heard(currentSong?.extras),
-        SizedBox(height: _isMobile ? 12 : 24),
+        SizedBox(height: _isMobile ? 16 : 24),
         IconTheme.merge(
           data: IconThemeData(size: _isMobile ? 40 : 44),
           child: Row(
@@ -315,7 +314,13 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
               _prevTrackButton(size: _isMobile ? 40 : 44),
               SizedBox.square(
                 dimension: 72,
-                child: _playPauseButton(),
+                child: PlayPauseButton(
+                  onPressed: ref.read(barControlsProvider).togglePlay,
+                  foreground: _theme.colorScheme.onPrimary,
+                  stateNotifier: _isPlaying,
+                  bare: true,
+                  iconSize: 64,
+                ),
               ),
               _nextTrackButton(size: _isMobile ? 40 : 44),
               _repeatTrackButton(size: _isMobile ? 20 : 24),
@@ -345,11 +350,9 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
                   child: _playbackTargetButton(showsDeviceName: true),
                 ),
               ),
-              _lyricsButton(size: _isMobile ? 26 : 24),
               if (!_isMobile && !playingElsewhere) _downloadTrackButton(),
               _likeTrackButton(size: _isMobile ? 26 : 24),
               _queueButton(),
-              _sleepTimerButton(size: _isMobile ? 26 : 24),
             ],
           );
         },
@@ -671,16 +674,6 @@ class _BottomPlayerState extends ConsumerState<BottomPlayer>
   );
 
   LibraryItem? get _currentQueueSong => ref.read(barSongProvider);
-
-  Widget _sheetRatingStars() => _ratingStars(
-    size: 30,
-    spacing: _isMobile ? 8 : 4,
-    padding: const EdgeInsets.only(bottom: 16),
-    touchPadding: _isMobile
-        ? const EdgeInsets.symmetric(horizontal: 30)
-        : EdgeInsets.zero,
-    alignment: _isMobile ? Alignment.center : Alignment.centerLeft,
-  );
 
   Widget _ratingStars({
     required double size,

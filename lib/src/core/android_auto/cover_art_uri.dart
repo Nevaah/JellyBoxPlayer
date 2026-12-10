@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
-const coverArtAuthority = 'com.prodigytech.jellybox.covers';
+const coverArtAuthority = 'com.nevaah.jellybox.covers';
 const coverArtChannel = 'com.prodigytech.jellybox/cover_art';
 const remoteCoverSegment = 'remote';
 const assetCoverSegment = 'asset';
